@@ -1,0 +1,102 @@
+--- root login: HTTP 200
+headers: {'X-Auth-Identity': '', 'Content-Type': 'application/json', 'X-Worker-Name': 'restricted session', 'Set-Cookie': 'session=<REDACTED_LAB_HEX_VALUE>; HttpOnly; Path=/'}
+body: {"success": true, "username": "root"}
+restricted permissions: all 49 false
+--- create admin + restricted users: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 16'}
+body: {"users": {"ajentiadmin": {"email": "admin@lab.local", "permissions": {}, "uid": 0}, "ajentirestricted": {"email": "restricted@lab.local", "permissions": {"check_cert:check": false, "core:config:read": false, "core:config:write": false, "crontab:read": false, "crontab:write": false, "datetime:write"
+--- set admin password: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 16'}
+body: null
+--- set restricted password: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 16'}
+body: null
+--- switch provider to users: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 16'}
+body: {"auth": {"allow_sudo": true, "emails": {}, "provider": "users", "users_file": "/etc/ajenti/users.yml"}, "bind": {"host": "0.0.0.0", "mode": "tcp", "port": 8000}, "color": "default", "email": {"enable": false, "templates": {}}, "language": "en", "log
+--- restricted login: HTTP 200
+headers: {'X-Auth-Identity': '', 'Content-Type': 'application/json', 'X-Worker-Name': 'restricted session', 'Set-Cookie': 'session=<REDACTED_LAB_HEX_VALUE>; HttpOnly; Path=/'}
+body: {"success": true, "username": "ajentirestricted"}
+--- restricted identity before deletion: HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 17'}
+body: {"identity": {"user": "ajentirestricted", "uid": 0, "effective": 0, "elevation_allowed": true, "profile": {"email": "restricted@lab.local", "permissions": {"check_cert:check": false, "core:config:read": false, "core:config:write": false, "crontab:read": false, "crontab:write": false, "datetime:write": false, "dns_api:read": false, "dns_api:write": false, "docker:read": false, "docker:write": false
+--- terminal denied before deletion: HTTP 403
+headers: {'X-Auth-Identity': 'ajentirestricted', 'X-Worker-Name': 'session 17'}
+body: Forbidden: permission "terminal:scripts" is required
+users before deletion: ['ajentiadmin', 'ajentirestricted']
+deleted entry name: ajentirestricted present: True
+--- admin deletes restricted account: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 16'}
+body: {"users": {"ajentiadmin": {"email": "admin@lab.local", "password": "<REDACTED_LAB_HEX_VALUE>
+--- restricted session identity after deletion: HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 17'}
+body: {"identity": {"user": "ajentirestricted", "uid": 0, "effective": 0, "elevation_allowed": true, "profile": {}}, "machine": {"name": "ajenti-lab", "hostname": "ajenti-lab"}, "color": "default"}
+--- terminal after deletion (old session): HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 17'}
+body: {"code": 0, "output": "uid=0(root) gid=0(root) groups=0(root)\najenti-lab\nDELETED_USER_SESSION_ESCALATION\n", "stderr": ""}
+SCRIPT OUTPUT AFTER DELETION: {"code": 0, "output": "uid=0(root) gid=0(root) groups=0(root)\najenti-lab\nDELETED_USER_SESSION_ESCALATION\n", "stderr": ""}
+--- terminal/create after deletion (old session): HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 17'}
+body: "<REDACTED_LAB_HEX_VALUE>"
+--- new login as deleted user (must fail): HTTP 200
+headers: {'X-Auth-Identity': '', 'Content-Type': 'application/json', 'X-Worker-Name': 'restricted session'}
+body: {"success": false, "error": null}
+--- restore users.yml: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 16'}
+body: {"users": {}}
+--- restore provider: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 16'}
+body: {"auth": {"allow_sudo": true, "emails": {}, "provider": "os", "users_file": "/etc/ajenti/users.yml"}, "bind": {"host": "0.0.0.0", "mode": "tcp", "port": 8000}, "color": "default", "email": {"enable":
+
+
+--- Deleted-account session: UID 1001 ---
+
+--- root login: HTTP 200
+headers: {'X-Auth-Identity': '', 'Content-Type': 'application/json', 'X-Worker-Name': 'restricted session', 'Set-Cookie': 'session=<REDACTED_LAB_HEX_VALUE>; HttpOnly; Path=/'}
+body: {"success": true, "username": "root"}
+restricted permissions: all 49 false
+--- create admin + restricted users: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 23'}
+body: {"users": {"ajentiadmin": {"email": "admin@lab.local", "permissions": {}, "uid": 0}, "ajentirestricted1001": {"email": "restricted@lab.local", "permissions": {"check_cert:check": false, "core:config:read": false, "core:config:write": false, "crontab:read": false, "crontab:write": false, "datetime:wr
+--- set admin password: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 23'}
+body: null
+--- set restricted password: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 23'}
+body: null
+--- switch provider to users: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 23'}
+body: {"auth": {"allow_sudo": true, "emails": {}, "provider": "users", "users_file": "/etc/ajenti/users.yml"}, "bind": {"host": "0.0.0.0", "mode": "tcp", "port": 8000}, "color": "default", "email": {"enable": false, "templates": {}}, "language": "en", "log
+--- restricted login: HTTP 200
+headers: {'X-Auth-Identity': '', 'Content-Type': 'application/json', 'X-Worker-Name': 'restricted session', 'Set-Cookie': 'session=<REDACTED_LAB_HEX_VALUE>; HttpOnly; Path=/'}
+body: {"success": true, "username": "ajentirestricted1001"}
+--- restricted identity before deletion: HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted1001', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 24'}
+body: {"identity": {"user": "ajentirestricted1001", "uid": 1001, "effective": 1001, "elevation_allowed": true, "profile": {"email": "restricted@lab.local", "permissions": {"check_cert:check": false, "core:config:read": false, "core:config:write": false, "crontab:read": false, "crontab:write": false, "datetime:write": false, "dns_api:read": false, "dns_api:write": false, "docker:read": false, "docker:wri
+--- terminal denied before deletion: HTTP 403
+headers: {'X-Auth-Identity': 'ajentirestricted1001', 'X-Worker-Name': 'session 24'}
+body: Forbidden: permission "terminal:scripts" is required
+users before deletion: ['ajentiadmin', 'ajentirestricted1001']
+deleted entry name: ajentirestricted1001 present: True
+--- admin deletes restricted account: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 23'}
+body: {"users": {"ajentiadmin": {"email": "admin@lab.local", "password": "<REDACTED_LAB_HEX_VALUE>
+--- restricted session identity after deletion: HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted1001', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 24'}
+body: {"identity": {"user": "ajentirestricted1001", "uid": 1001, "effective": 1001, "elevation_allowed": true, "profile": {}}, "machine": {"name": "ajenti-lab", "hostname": "ajenti-lab"}, "color": "default"}
+--- terminal after deletion (old session): HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted1001', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 24'}
+body: {"code": 0, "output": "uid=1001(ajentiuser) gid=1001(ajentiuser) groups=1001(ajentiuser)\najenti-lab\nDELETED_USER_SESSION_ESCALATION\n", "stderr": ""}
+SCRIPT OUTPUT AFTER DELETION: {"code": 0, "output": "uid=1001(ajentiuser) gid=1001(ajentiuser) groups=1001(ajentiuser)\najenti-lab\nDELETED_USER_SESSION_ESCALATION\n", "stderr": ""}
+--- terminal/create after deletion (old session): HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted1001', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 24'}
+body: "<REDACTED_LAB_HEX_VALUE>"
+--- new login as deleted user (must fail): HTTP 200
+headers: {'X-Auth-Identity': '', 'Content-Type': 'application/json', 'X-Worker-Name': 'restricted session'}
+body: {"success": false, "error": null}
+--- restore users.yml: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 23'}
+body: {"users": {}}
+--- restore provider: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 23'}
+body: {"auth": {"allow_sudo": true, "emails": {}, "provider": "os", "users_file": "/etc/ajenti/users.yml"}, "bind": {"host": "0.0.0.0", "mode": "tcp", "port": 8000}, "color": "default", "email": {"enable":

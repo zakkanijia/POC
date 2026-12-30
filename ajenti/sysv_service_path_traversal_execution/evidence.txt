@@ -1,0 +1,121 @@
+--- root login: HTTP 200
+headers: {'X-Auth-Identity': '', 'Content-Type': 'application/json', 'X-Worker-Name': 'restricted session', 'Set-Cookie': 'session=<REDACTED_LAB_HEX_VALUE>; HttpOnly; Path=/'}
+body: {"success": true, "username": "root"}
+permission ids: 49 ['core:config:read', 'core:config:write', 'sidebar:view:/view/dns_api', 'sidebar:view:/view/fstab', 'sidebar:view:/view/dashboard', 'sidebar:view:/view/docker', 'sidebar:view:/view/services', 'sidebar:view:/view/cron', 'sidebar:view:/view/check_cert/certificates', 'sidebar:view:/view/softraid', 'sidebar:view:/view/terminal', 'sidebar:view:/view/iptables', 'sidebar:view:/view/session_list', 'sidebar:view:/view/plugins', 'sidebar:view:/view/supervisor', 'sidebar:view:/view/packages/apt', 'sidebar:view:/view/settings', 'sidebar:view:/view/filemanager/', 'sidebar:view:/view/power', 'sidebar:view:/view/notepad'] ...
+effective test permissions true: ['filesystem:read', 'filesystem:write']
+denied interesting perms: {'terminal:open': False, 'terminal:scripts': False, 'services:manage': False, 'core:config:read': False, 'core:config:write': False, 'plugins:install': False, 'packages:install': False, 'crontab:write': False}
+--- create restricted users account: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 8'}
+body: {"users": {"ajentirestricted": {"email": "restricted@lab.local", "permissions": {"check_cert:check": false, "core:config:read": false, "core:config:write": false, "crontab:read": false, "crontab:write": false, "datetime:write": false, "dns_api:read": false, "dns_api:write": false, "docker:read": false, "docker:write": false, "filesystem:read": true, "filesystem:write": true, "fstab:mount:read": false, "fstab:mount:umount": false, "fstab:read": false, "fstab:write": false, "iptables:read": false, "iptables:write": false, "network:configure": false, "network:updown": false, "packages:install": false, "plugins:install": false, "plugins:uninstall": false, "plugins:upgrade": false, "power:manage": false, "services:manage": false, "sidebar:view:/view/auth-users": false, "sidebar:view:/view/check_cert/certificates": false, "sidebar:view:/view/cron": false, "sidebar:view:/view/dashboard": false, "sidebar:view:/view/datetime": false, "sidebar:view:/view/dns_api": false, "sidebar:view:/view/docker": false, "sidebar:view:/view/filemanager/": false, "sidebar:view:/view/fstab": false, "sidebar:view:/view/iptables": false, "sidebar:view:/view/network": false, "sidebar:view:/view/notepad": false, "sidebar:view:/view/packages/apt": false, "sidebar:view:/view/plugins": false, "sidebar:view:/view/power": false, "sidebar:view:/view/services": false, "sidebar:view:/view/session_list": false, "sidebar:view:/view/settings": false, "sidebar:view:/view/softraid": false, "sidebar:view:/view/superviso
+--- set account password: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 8'}
+body: null
+--- switch provider to users: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 8'}
+body: {"auth": {"allow_sudo": true, "emails": {}, "provider": "users", "users_file": "/etc/ajenti/users.yml"}, "bind": {"host": "0.0.0.0", "mode": "tcp", "port": 8000}, "color": "default", "email": {"enable": false, "templates": {}}, "language": "en", "logo": "/opt/ajenti/lib/python3.12/site-packages/aj/static/images/Logo.png", "max_sessions": 99, "name": "ajenti-lab", "restricted_user": "nobody", "session_max_time": 3600, "ssl": {"certificate": "/etc/ajenti/ajenti.pem", "client_auth": {"certificates": [], "enable": false, "force": false}, "enable": false, "force": false, "fqdn_certificate": null}, "trusted_domains": [], "trusted_proxies": [], "url_prefix": "", "view": {"filepath": "content/pages/index.html", "plugin": "core"}}
+--- restricted user login: HTTP 200
+headers: {'X-Auth-Identity': '', 'Content-Type': 'application/json', 'X-Worker-Name': 'restricted session', 'Set-Cookie': 'session=<REDACTED_LAB_HEX_VALUE>; HttpOnly; Path=/'}
+body: {"success": true, "username": "ajentirestricted"}
+--- restricted identity: HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 9'}
+body: {"identity": {"user": "ajentirestricted", "uid": 0, "effective": 0, "elevation_allowed": true, "profile": {"email": "restricted@lab.local", "permissions": {"check_cert:check": false, "core:config:read": false, "core:config:write": false, "crontab:read": false, "crontab:write": false, "datetime:write": false, "dns_api:read": false, "dns_api:write": false, "docker:read": false, "docker:write": false, "filesystem:read": true, "filesystem:write": true, "fstab:mount:read": false, "fstab:mount:umount": false, "fstab:read": false, "fstab:write": false, "iptables:read": false, "iptables:write": false, "network:configure": false, "network:updown": false, "packages:install": false, "plugins:install": false, "plugins:uninstall": false, "plugins:upgrade": false, "power:manage": false, "services:manage": false, "sidebar:view:/view/auth-users": false, "sidebar:view:/view/check_cert/certificates": false, "sidebar:view:/view/cron": false, "sidebar:view:/view/dashboard": false, "sidebar:view:/view/datetime": false, "sidebar:view:/view/dns_api": false, "sidebar:view:/view/docker": false, "sidebar:view:/view/filemanager/": false, "sidebar:view:/view/fstab": false, "sidebar:view:/view/iptables": false, "sidebar:view:/view/network": false, "sidebar:view:/view/notepad": false, "sidebar:view:/view/packages/apt": false, "sidebar:view:/view/plugins": false, "sidebar:view:/view/power": false, "sidebar:view:/view/services": false, "sidebar:view:/view/session_list": false, "sidebar:view:/view/settings":
+--- denied terminal/script: HTTP 403
+headers: {'X-Auth-Identity': 'ajentirestricted', 'X-Worker-Name': 'session 9'}
+body: Forbidden: permission "terminal:scripts" is required
+--- denied terminal/create: HTTP 403
+headers: {'X-Auth-Identity': 'ajentirestricted', 'X-Worker-Name': 'session 9'}
+body: Forbidden: permission "terminal:open" is required
+--- denied services/do: HTTP 403
+headers: {'X-Auth-Identity': 'ajentirestricted', 'X-Worker-Name': 'session 9'}
+body: Forbidden: permission "services:manage" is required
+--- denied core/config write: HTTP 403
+headers: {'X-Auth-Identity': 'ajentirestricted', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 9'}
+body: "Forbidden"
+--- filesystem write using encoded: HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 9'}
+body: null
+--- filesystem chmod using encoded: HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 9'}
+body: null
+--- raw GET /api/services/manager/sysv/%2e%2e%2f%2e%2e%2ftmp%2faj_sysv_probe
+raw GET HTTP 200 {'X-Auth-Identity': 'ajentirestricted', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 9', 'X-Frame-Options': 'SAMEORIGIN', 'Content-Security-Policy': "frame-ancestors 'self';", 'Date': 'Tue, 29 Dec 2026 05:23:40 GMT', 'Content-Length': '160'}
+raw GET body: {"id": "../../tmp/aj_sysv_probe", "name": "../../tmp/aj_sysv_probe", "state": "running", "running": true, "managerId": "sysv", "enabled": true, "static": false}
+--- dashboard widget service get_service: HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 9'}
+body: [{"id": "1", "data": {"id": "../../tmp/aj_sysv_probe", "name": "../../tmp/aj_sysv_probe", "managerId": "sysv", "state": "running", "isRunning": true}}]
+--- read marker via restricted filesystem:read: HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 9'}
+body: "uid=0(root) gid=0(root) groups=0(root)\najenti-lab\nSYSV_SERVICE_PERM_BYPASS\n"
+MARKER: "uid=0(root) gid=0(root) groups=0(root)\najenti-lab\nSYSV_SERVICE_PERM_BYPASS\n"
+--- restore users.yml: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 8'}
+body: {"users": {}}
+--- restore provider: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 8'}
+body: {"auth": {"allow_sudo": true, "emails": {}, "provider": "os", "users_file": "/etc/ajenti/users.yml"}, "bind": {"host": "0.0.0.0", "mode": "tcp", "port": 8000}, "color": "default", "email": {"enable": false, "templates": {}}, "language": "en", "logo": "/opt/ajenti/lib/python3.12/site-packages/aj/static/images/Logo.png", "max_sessions": 99, "name": "ajenti-lab", "restricted_user": "nobody", "session_max_time": 3600, "ssl": {"certificate": "/etc/ajenti/ajenti.pem", "client_auth": {"certificates": [], "enable": false, "force": false}, "enable": false, "force": false, "fqdn_certificate": null}, "trusted_domains": [], "trusted_proxies": [], "url_prefix": "", "view": {"filepath": "content/pages/index.html", "plugin": "core"}}
+
+
+--- Service execution permission controls: UID 1001 ---
+
+--- root login: HTTP 200
+headers: {'X-Auth-Identity': '', 'Content-Type': 'application/json', 'X-Worker-Name': 'restricted session', 'Set-Cookie': 'session=<REDACTED_LAB_HEX_VALUE>; HttpOnly; Path=/'}
+body: {"success": true, "username": "root"}
+permission ids: 49 ['core:config:read', 'core:config:write', 'sidebar:view:/view/dns_api', 'sidebar:view:/view/fstab', 'sidebar:view:/view/dashboard', 'sidebar:view:/view/docker', 'sidebar:view:/view/services', 'sidebar:view:/view/cron', 'sidebar:view:/view/check_cert/certificates', 'sidebar:view:/view/softraid', 'sidebar:view:/view/terminal', 'sidebar:view:/view/iptables', 'sidebar:view:/view/session_list', 'sidebar:view:/view/plugins', 'sidebar:view:/view/supervisor', 'sidebar:view:/view/packages/apt', 'sidebar:view:/view/settings', 'sidebar:view:/view/filemanager/', 'sidebar:view:/view/power', 'sidebar:view:/view/notepad'] ...
+effective test permissions true: ['filesystem:read', 'filesystem:write']
+denied interesting perms: {'terminal:open': False, 'terminal:scripts': False, 'services:manage': False, 'core:config:read': False, 'core:config:write': False, 'plugins:install': False, 'packages:install': False, 'crontab:write': False}
+--- create restricted users account: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 25'}
+body: {"users": {"ajentirestricted1001": {"email": "restricted@lab.local", "permissions": {"check_cert:check": false, "core:config:read": false, "core:config:write": false, "crontab:read": false, "crontab:write": false, "datetime:write": false, "dns_api:read": false, "dns_api:write": false, "docker:read": false, "docker:write": false, "filesystem:read": true, "filesystem:write": true, "fstab:mount:read": false, "fstab:mount:umount": false, "fstab:read": false, "fstab:write": false, "iptables:read": false, "iptables:write": false, "network:configure": false, "network:updown": false, "packages:install": false, "plugins:install": false, "plugins:uninstall": false, "plugins:upgrade": false, "power:manage": false, "services:manage": false, "sidebar:view:/view/auth-users": false, "sidebar:view:/view/check_cert/certificates": false, "sidebar:view:/view/cron": false, "sidebar:view:/view/dashboard": false, "sidebar:view:/view/datetime": false, "sidebar:view:/view/dns_api": false, "sidebar:view:/view/docker": false, "sidebar:view:/view/filemanager/": false, "sidebar:view:/view/fstab": false, "sidebar:view:/view/iptables": false, "sidebar:view:/view/network": false, "sidebar:view:/view/notepad": false, "sidebar:view:/view/packages/apt": false, "sidebar:view:/view/plugins": false, "sidebar:view:/view/power": false, "sidebar:view:/view/services": false, "sidebar:view:/view/session_list": false, "sidebar:view:/view/settings": false, "sidebar:view:/view/softraid": false, "sidebar:view:/view/super
+--- set account password: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 25'}
+body: null
+--- switch provider to users: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 25'}
+body: {"auth": {"allow_sudo": true, "emails": {}, "provider": "users", "users_file": "/etc/ajenti/users.yml"}, "bind": {"host": "0.0.0.0", "mode": "tcp", "port": 8000}, "color": "default", "email": {"enable": false, "templates": {}}, "language": "en", "logo": "/opt/ajenti/lib/python3.12/site-packages/aj/static/images/Logo.png", "max_sessions": 99, "name": "ajenti-lab", "restricted_user": "nobody", "session_max_time": 3600, "ssl": {"certificate": "/etc/ajenti/ajenti.pem", "client_auth": {"certificates": [], "enable": false, "force": false}, "enable": false, "force": false, "fqdn_certificate": null}, "trusted_domains": [], "trusted_proxies": [], "url_prefix": "", "view": {"filepath": "content/pages/index.html", "plugin": "core"}}
+--- restricted user login: HTTP 200
+headers: {'X-Auth-Identity': '', 'Content-Type': 'application/json', 'X-Worker-Name': 'restricted session', 'Set-Cookie': 'session=<REDACTED_LAB_HEX_VALUE>; HttpOnly; Path=/'}
+body: {"success": true, "username": "ajentirestricted1001"}
+--- restricted identity: HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted1001', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 26'}
+body: {"identity": {"user": "ajentirestricted1001", "uid": 1001, "effective": 1001, "elevation_allowed": true, "profile": {"email": "restricted@lab.local", "permissions": {"check_cert:check": false, "core:config:read": false, "core:config:write": false, "crontab:read": false, "crontab:write": false, "datetime:write": false, "dns_api:read": false, "dns_api:write": false, "docker:read": false, "docker:write": false, "filesystem:read": true, "filesystem:write": true, "fstab:mount:read": false, "fstab:mount:umount": false, "fstab:read": false, "fstab:write": false, "iptables:read": false, "iptables:write": false, "network:configure": false, "network:updown": false, "packages:install": false, "plugins:install": false, "plugins:uninstall": false, "plugins:upgrade": false, "power:manage": false, "services:manage": false, "sidebar:view:/view/auth-users": false, "sidebar:view:/view/check_cert/certificates": false, "sidebar:view:/view/cron": false, "sidebar:view:/view/dashboard": false, "sidebar:view:/view/datetime": false, "sidebar:view:/view/dns_api": false, "sidebar:view:/view/docker": false, "sidebar:view:/view/filemanager/": false, "sidebar:view:/view/fstab": false, "sidebar:view:/view/iptables": false, "sidebar:view:/view/network": false, "sidebar:view:/view/notepad": false, "sidebar:view:/view/packages/apt": false, "sidebar:view:/view/plugins": false, "sidebar:view:/view/power": false, "sidebar:view:/view/services": false, "sidebar:view:/view/session_list": false, "sidebar:view:/view/
+--- denied terminal/script: HTTP 403
+headers: {'X-Auth-Identity': 'ajentirestricted1001', 'X-Worker-Name': 'session 26'}
+body: Forbidden: permission "terminal:scripts" is required
+--- denied terminal/create: HTTP 403
+headers: {'X-Auth-Identity': 'ajentirestricted1001', 'X-Worker-Name': 'session 26'}
+body: Forbidden: permission "terminal:open" is required
+--- denied services/do: HTTP 403
+headers: {'X-Auth-Identity': 'ajentirestricted1001', 'X-Worker-Name': 'session 26'}
+body: Forbidden: permission "services:manage" is required
+--- denied core/config write: HTTP 403
+headers: {'X-Auth-Identity': 'ajentirestricted1001', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 26'}
+body: null
+--- filesystem write using encoded: HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted1001', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 26'}
+body: null
+--- filesystem chmod using encoded: HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted1001', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 26'}
+body: null
+--- raw GET /api/services/manager/sysv/%2e%2e%2f%2e%2e%2ftmp%2faj_sysv_probe
+raw GET HTTP 200 {'X-Auth-Identity': 'ajentirestricted1001', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 26', 'X-Frame-Options': 'SAMEORIGIN', 'Content-Security-Policy': "frame-ancestors 'self';", 'Date': 'Tue, 29 Dec 2026 05:42:24 GMT', 'Content-Length': '160'}
+raw GET body: {"id": "../../tmp/aj_sysv_probe", "name": "../../tmp/aj_sysv_probe", "state": "running", "running": true, "managerId": "sysv", "enabled": true, "static": false}
+--- dashboard widget service get_service: HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted1001', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 26'}
+body: [{"id": "1", "data": {"id": "../../tmp/aj_sysv_probe", "name": "../../tmp/aj_sysv_probe", "managerId": "sysv", "state": "running", "isRunning": true}}]
+--- read marker via restricted filesystem:read: HTTP 200
+headers: {'X-Auth-Identity': 'ajentirestricted1001', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 26'}
+body: "uid=1001(ajentiuser) gid=1001(ajentiuser) groups=1001(ajentiuser)\najenti-lab\nSYSV_SERVICE_PERM_BYPASS\n"
+MARKER: "uid=1001(ajentiuser) gid=1001(ajentiuser) groups=1001(ajentiuser)\najenti-lab\nSYSV_SERVICE_PERM_BYPASS\n"
+--- restore users.yml: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 25'}
+body: {"users": {}}
+--- restore provider: HTTP 200
+headers: {'X-Auth-Identity': 'root', 'Content-Type': 'application/json', 'X-Worker-Name': 'session 25'}
+body: {"auth": {"allow_sudo": true, "emails": {}, "provider": "os", "users_file": "/etc/ajenti/users.yml"}, "bind": {"host": "0.0.0.0", "mode": "tcp", "port": 8000}, "color": "default", "email": {"enable": false, "templates": {}}, "language": "en", "logo": "/opt/ajenti/lib/python3.12/site-packages/aj/static/images/Logo.png", "max_sessions": 99, "name": "ajenti-lab", "restricted_user": "nobody", "session_max_time": 3600, "ssl": {"certificate": "/etc/ajenti/ajenti.pem", "client_auth": {"certificates": [], "enable": false, "force": false}, "enable": false, "force": false, "fqdn_certificate": null}, "trusted_domains": [], "trusted_proxies": [], "url_prefix": "", "view": {"filepath": "content/pages/index.html", "plugin": "core"}}
+
+
+--- Controlled executable output ---
+
+uid=1001(ajentiuser) gid=1001(ajentiuser) groups=1001(ajentiuser)
+ajenti-lab
+SYSV_SERVICE_PERM_BYPASS
