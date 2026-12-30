@@ -1,0 +1,276 @@
+Repository: https://github.com/statping-ng/statping-ng
+Version: v0.93.0 (c02149f0a5f67fec1e60cfa3537478cd50899b15)
+
+
+Image: mine/statping-ng:local
+
+Base URL: http://127.0.0.1:32782
+Environment: {"ALLOW_REPORTS": "false", "AUTH_PASSWORD": "BasicAuthLab-Only!2026", "AUTH_USERNAME": "basicadmin", "BASE_PATH": "", "DISABLE_COLORS": "true", "GO_ENV": "production", "PORT": "8080", "SAMPLE_DATA": "false", "STATPING_DIR": "/app"}
+
+
+========================================================================
+01_no_credentials.txt
+========================================================================
+# Synthetic disposable-lab request; credentials are test values.
+GET /health HTTP/1.1
+Host: 127.0.0.1:32782
+
+HTTP/1.1 401
+Www-Authenticate: Basic realm="statping"
+Date: Tue, 29 Dec 2026 07:51:48 GMT
+Content-Length: 48
+Content-Type: text/plain; charset=utf-8
+Connection: close
+
+You are unauthorized to access the application.
+
+========================================================================
+02_configured_credentials.txt
+========================================================================
+# Synthetic disposable-lab request; credentials are test values.
+GET /health HTTP/1.1
+Host: 127.0.0.1:32782
+Authorization: Basic YmFzaWNhZG1pbjpCYXNpY0F1dGhMYWItT25seSEyMDI2
+
+HTTP/1.1 401
+Www-Authenticate: Basic realm="statping"
+Date: Tue, 29 Dec 2026 07:51:48 GMT
+Content-Length: 48
+Content-Type: text/plain; charset=utf-8
+Connection: close
+
+You are unauthorized to access the application.
+
+========================================================================
+03_wrong_credentials.txt
+========================================================================
+# Synthetic disposable-lab request; credentials are test values.
+GET /health HTTP/1.1
+Host: 127.0.0.1:32782
+Authorization: Basic d3Jvbmc6d3Jvbmc=
+
+HTTP/1.1 401
+Www-Authenticate: Basic realm="statping"
+Date: Tue, 29 Dec 2026 07:51:48 GMT
+Content-Length: 48
+Content-Type: text/plain; charset=utf-8
+Connection: close
+
+You are unauthorized to access the application.
+
+========================================================================
+04_empty_credentials.txt
+========================================================================
+# Synthetic disposable-lab request; credentials are test values.
+GET /health HTTP/1.1
+Host: 127.0.0.1:32782
+Authorization: Basic Og==
+
+HTTP/1.1 200
+Content-Type: application/json
+Date: Tue, 29 Dec 2026 07:51:48 GMT
+Content-Length: 43
+Connection: close
+
+{
+  "online": true,
+  "services": 0,
+  "setup": false
+}
+
+========================================================================
+05_root_redirect.txt
+========================================================================
+# Synthetic disposable-lab request; credentials are test values.
+GET / HTTP/1.1
+Host: 127.0.0.1:32782
+Authorization: Basic Og==
+
+HTTP/1.1 303
+Content-Type: text/html; charset=utf-8
+Location: /setup
+Date: Tue, 29 Dec 2026 07:51:48 GMT
+Content-Length: 33
+Connection: close
+
+<a href="/setup">See Other</a>.
+
+========================================================================
+06_setup_without_credentials.txt
+========================================================================
+# Synthetic disposable-lab request; credentials are test values.
+POST /api/setup HTTP/1.1
+Host: 127.0.0.1:32782
+Content-Type: application/x-www-form-urlencoded
+
+project=SP-NEW-01+disposable+verification&description=Lab+only&domain=http%3A%2F%2F127.0.0.1%3A32782&username=spnew01admin&password=SPNew01-Lab-Only%212026&email=sp-new-01%40example.invalid&db_connection=sqlite&language=en&send_reports=false&newsletter=false
+
+HTTP/1.1 401
+Www-Authenticate: Basic realm="statping"
+Date: Tue, 29 Dec 2026 07:51:48 GMT
+Content-Length: 48
+Content-Type: text/plain; charset=utf-8
+Connection: close
+
+You are unauthorized to access the application.
+
+========================================================================
+07_setup_with_empty_credentials.txt
+========================================================================
+# Synthetic disposable-lab request; credentials are test values.
+POST /api/setup HTTP/1.1
+Host: 127.0.0.1:32782
+Authorization: Basic Og==
+Content-Type: application/x-www-form-urlencoded
+
+project=SP-NEW-01+disposable+verification&description=Lab+only&domain=http%3A%2F%2F127.0.0.1%3A32782&username=spnew01admin&password=SPNew01-Lab-Only%212026&email=sp-new-01%40example.invalid&db_connection=sqlite&language=en&send_reports=false&newsletter=false
+
+HTTP/1.1 200
+Content-Type: application/json
+Date: Tue, 29 Dec 2026 07:51:50 GMT
+Content-Length: 466
+Connection: close
+
+{
+  "message": "success",
+  "config": {
+    "connection": "sqlite3",
+    "language": "en",
+    "allow_reports": false,
+    "letsencrypt_host": "",
+    "letsencrypt_email": "",
+    "letsencrypt_enable": false,
+    "disable_http": false,
+    "demo_mode": false,
+    "disable_logs": false,
+    "use_assets": false,
+    "base_path": "",
+    "admin_user": "",
+    "admin_password": "",
+    "admin_email": "",
+    "db_open_connections": 0,
+    "db_idle_connections": 0,
+    "db_max_life_connections": 0,
+    "sample_data": false,
+    "use_cdn": false,
+    "disable_colors": false,
+    "postgres_ssl": ""
+  }
+}
+
+========================================================================
+08_initialized_health.txt
+========================================================================
+# Synthetic disposable-lab request; credentials are test values.
+GET /health HTTP/1.1
+Host: 127.0.0.1:32782
+Authorization: Basic Og==
+
+HTTP/1.1 200
+Content-Type: application/json
+Date: Tue, 29 Dec 2026 07:51:50 GMT
+Content-Length: 42
+Connection: close
+
+{
+  "online": true,
+  "services": 7,
+  "setup": true
+}
+
+========================================================================
+09_admin_route_without_app_session.txt
+========================================================================
+# Synthetic disposable-lab request; credentials are test values.
+GET /api/users/1 HTTP/1.1
+Host: 127.0.0.1:32782
+Authorization: Basic Og==
+
+HTTP/1.1 401
+Content-Type: application/json
+Date: Tue, 29 Dec 2026 07:51:50 GMT
+Content-Length: 35
+Connection: close
+
+{
+  "error": "user not authenticated"
+}
+
+========================================================================
+10_created_admin_login.txt
+========================================================================
+# Synthetic disposable-lab request; credentials are test values.
+POST /api/login HTTP/1.1
+Host: 127.0.0.1:32782
+Authorization: Basic Og==
+Content-Type: application/x-www-form-urlencoded
+
+username=spnew01admin&password=SPNew01-Lab-Only%212026
+
+HTTP/1.1 200
+Content-Type: application/json
+Set-Cookie: <REDACTED>
+Date: Tue, 29 Dec 2026 07:51:51 GMT
+Content-Length: 206
+Connection: close
+
+{
+  "token": "<REDACTED>",
+  "admin": true
+}
+
+========================================================================
+11_admin_route_with_created_admin_session.txt
+========================================================================
+# Synthetic disposable-lab request; credentials are test values.
+GET /api/users/1 HTTP/1.1
+Host: 127.0.0.1:32782
+Authorization: Basic Og==
+Cookie: <REDACTED>
+
+HTTP/1.1 200
+Content-Type: application/json
+Date: Tue, 29 Dec 2026 07:51:51 GMT
+Content-Length: 281
+Connection: close
+
+{
+  "id": 1,
+  "username": "spnew01admin",
+  "email": "sp-new-01@example.invalid",
+  "api_key": "<REDACTED>",
+  "scopes": "admin",
+  "admin": true,
+  "created_at": "2026-12-29T07:51:49.281561746Z",
+  "updated_at": "2026-12-29T07:51:51.478035183Z",
+  "token": ""
+}
+
+========================================================================
+12_known_users_disclosure_chain.txt
+========================================================================
+# Synthetic disposable-lab request; credentials are test values.
+GET /api/users HTTP/1.1
+Host: 127.0.0.1:32782
+Authorization: Basic Og==
+
+HTTP/1.1 200
+Content-Type: application/json
+Date: Tue, 29 Dec 2026 07:51:51 GMT
+Content-Length: 357
+Connection: close
+
+[
+  {
+    "admin": true,
+    "api_key": "<REDACTED>",
+    "created_at": "2026-12-29T07:51:49.281561746Z",
+    "email": "sp-new-01@example.invalid",
+    "id": 1,
+    "password": "<REDACTED>",
+    "scopes": "admin",
+    "token": "",
+    "updated_at": "2026-12-29T07:51:51.478035183Z",
+    "username": "spnew01admin"
+  }
+]
